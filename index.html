@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TD8P45EQM2"></script>
 <script>
@@ -10,8 +12,21 @@
 
   gtag('config', 'G-TD8P45EQM2');
 </script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  // Count visits through to the stores: one event per store, so GA4 needs
+  // no custom dimension (Reports > Engagement > Events).
+  (function () {
+    function storeClick(e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var name = /(^|\.)apps\.apple\.com$/.test(a.hostname) ? 'mac_app_store_click'
+               : /(^|\.)apps\.microsoft\.com$/.test(a.hostname) ? 'microsoft_store_click' : null;
+      if (name) gtag('event', name, { link_url: a.href, transport_type: 'beacon' });
+    }
+    document.addEventListener('click', storeClick);
+    document.addEventListener('auxclick', storeClick);
+  })();
+</script>
 <title>MacAngioView is now CardiacStudy: DICOM Viewer, for Mac and Windows</title>
 <meta name="description" content="The MacAngioView beta is over. Its successor, CardiacStudy: DICOM Viewer, plays cath, echo, CT and MR studies on Mac and Windows, and is available from the Mac App Store and the Microsoft Store.">
 <link rel="canonical" href="https://macangioview.com/">
